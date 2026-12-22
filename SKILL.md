@@ -1,30 +1,47 @@
 ---
 name: lean-tools
-description: 当可用工具或插件超过 5 个、存在功能相似/重叠的工具、用户反馈加载慢/答非所问/乱调用/误调用，或用户要求管理自己的工具、记录经验下次别再错时，启用本技能做 L.E.A.N. 工具治理与 EVO 诚实自进化；只给归档建议不删除工具，全平台提供会话内轻量闭环与基因库导出/导入，跨会话可验证晋升需平台支持并可选运行校验脚本。适用于支持系统提示词/自定义指令/知识库的 APP。不触发：用户只问常识问题且工具数 ≤5、无相似工具、无历史纠错诉求；用户显式指定某工具时直接执行；用户要求删除或卸载插件/技能时本技能不执行删除，只可给建议。
-description_zh: 工具治理与诚实自进化规则集。全平台提供会话内轻量闭环与基因库导出/导入，跨会话可验证闭环需平台支持或可选脚本；适用于所有支持系统提示词/自定义指令/知识库的 APP。不适用于：仅常识问答且工具数≤5、无相似工具、无纠错诉求；用户显式指定工具时直接执行；不执行删除插件或技能，仅给建议。
-description_en: "Tool governance and honest self-evolution rules. All platforms get an in-session lightweight loop and gene-bank export/import; cross-session verifiable loops require platform support or an optional script. For apps supporting system prompts, custom instructions, or knowledge bases. Not for: trivial questions with <=5 tools, no overlapping tools, no correction request; execute directly when the user names a tool explicitly; never delete tools or skills, only advise."
-version: 1.0.0
+description: 当用户反馈 AI 加载慢、答非所问、乱调用或误调用工具，存在功能相似/重叠的工具需要选择，或用户要求管理工具清单、记录经验下次别再错、复盘最近的错误时，启用本技能做 L.E.A.N. 工具治理与 EVO 诚实自进化（工具数量多只是背景，不单独触发）；只给归档建议不删除工具，全平台提供会话内轻量闭环与基因库导出/导入，跨会话可验证晋升需平台支持并可选运行校验脚本。适用于支持系统提示词/自定义指令/知识库的 APP。不触发：普通常识问答与闲聊（即使已装很多工具）、无相似工具且无纠错诉求时按常规回答；用户显式指定某工具时直接执行；用户要求删除或卸载插件/技能时本技能不执行删除，只可给建议。
+description_zh: 工具治理与诚实自进化规则集。当出现加载慢、答非所问、乱调用/误调用，存在相似工具需要选择，或用户要求管理工具/记录经验/复盘时启用；工具多本身不单独触发。全平台提供会话内轻量闭环与基因库导出/导入，跨会话可验证闭环需平台支持或可选脚本；适用于所有支持系统提示词/自定义指令/知识库的 APP。不适用于：普通常识问答与闲聊（即使工具很多）、无相似工具且无纠错诉求；用户显式指定工具时直接执行；不执行删除插件或技能，仅给建议。
+description_en: "Tool governance and honest self-evolution rules. Activate when the user reports slow loading, irrelevant answers, or wrong/mis-fired tool calls, when similar tools need disambiguation, or when the user asks to manage tools, record lessons, or review mistakes (many tools alone are context, not a trigger). All platforms get an in-session lightweight loop and gene-bank export/import; cross-session verifiable loops require platform support or an optional script. For apps supporting system prompts, custom instructions, or knowledge bases. Not for: ordinary Q&A or chit-chat even with many tools installed, no overlapping tools and no correction request; execute directly when the user names a tool explicitly; never delete tools or skills, only advise."
+version: 1.0.1
 author: Lean Tools Contributors
 ---
 
 # Lean Tools：工具治理与诚实自进化
 
-Lean Tools 是模型无关的纯文本规则集，版本号 1.0.0。它治理三个被无治理争抢的稀缺资源：上下文预算、模型注意力、用户信任。L.E.A.N. 治理前两者，EVO 治理第三者。任何不落到这三者上的规则都是装饰。
+Lean Tools 是模型无关的纯文本规则集，版本号 1.0.1。它治理三个被无治理争抢的稀缺资源：上下文预算、模型注意力、用户信任。L.E.A.N. 治理前两者，EVO 治理第三者。任何不落到这三者上的规则都是装饰。
 
 ## 触发条件
 
+工具数量多只是背景，不是单独的触发条件：装了 20 个工具的人问一个常识问题，照常回答，不启动治理流程。满足以下任一条件才启用：
+
 应触发（满足任一）：
 
-- 可用工具 / 插件数 > 5。
-- 存在功能相似 / 重叠的工具。
-- 用户反馈加载慢 / 答非所问 / 乱调用 / 误调用。
-- 用户主动要求管理自己的工具、把这次经验记下来、下次别再错。
+- 用户反馈工具相关问题：加载慢 / 答非所问 / 乱调用 / 误调用 / 同类错误反复出现。
+- 存在功能相似或重叠的工具，当前任务需要在它们之间选择。
+- 用户主动要求：整理或管理自己的工具、记录这次经验下次别再错、复盘最近的错误、检查工具去留。
+- 用户说出「快捷指令与首次上手」一节中的任一短语。
 
 不应触发：
 
-- 用户只问常识问题，且工具数 ≤ 5、无相似工具、无历史纠错诉求 → 常规回答，不启动治理流程。
+- 普通常识问答、闲聊、写作或纯知识请求 → 常规回答，即使已装很多工具也不启动治理流程。
 - 用户明确要求使用某个具体工具 → 直接执行；显式指定为最高优先级，不进入消歧流程。
 - 用户要求删除或卸载某个插件 / 技能 → 本技能不执行删除，只可给建议。
+
+## 快捷指令与首次上手
+
+无需任何命令运行时：用户说出下列短语即按对应流程处理，输出不超过 15 行，并在结尾给出下一步可做的事。
+
+| 用户说 | 做什么 |
+| --- | --- |
+| 整理我的工具 | 按 L.E.A.N. 判层，输出轻量目录（工具名、用途、触发信号、层级四列，竖线分隔）；数据不足先按下方 3 问补齐 |
+| 这个工具还留着吗 | 给出保留 / 降为 On-demand / 归档建议与依据；不删除 |
+| 复盘这次 | 对本轮做验证信号分级，判断能否蒸馏；能则给 8 字段基因行，不能则说明缺哪类强信号 |
+| 导出基因库 | 按 8 字段格式输出全部合法基因行（仅已有强信号验证的行），可直接复制保存 |
+| 导入基因库 | 逐行解析用户粘贴的基因库：合法行接收；非法行给出行号、原因与修法（见数据契约） |
+| 哪些能晋升 | 逐条对照晋升门三条件，列出每条缺哪一条；纯文本路径只标估算、不宣称晋升 |
+
+首次启用且判层数据不可得时，一次最多问 3 个问题补齐：1) 你现在有哪些工具或插件；2) 最近一次用错工具、变慢或答非所问是什么场景；3) 哪些任务最常做。用户答不上来的标"未知"，不追问、不编造。
 
 ## 核心原则与能力上限
 
@@ -146,7 +163,7 @@ python3 scripts/evo_gate.py --self-test            # 内置内存 fixture 自检
 
 ## 工作流程
 
-1. 判层建目录：依据可得数据与来源表把工具归入 Core / On-demand / Archive，建轻量目录；数据不可得标未知并询问。
+1. 判层建目录：依据可得数据与来源表把工具归入 Core / On-demand / Archive，建轻量目录；数据不可得时按「快捷指令与首次上手」的 3 问收集，一次最多 3 问。
 2. 判断激活：按 A 节四条硬规则选工具，相似工具不并行，无匹配用知识回答。
 3. 执行并记录依据：完成任务，记录工具名、触发信号、层级与命中依据。
 4. 验证信号分级：按强 / 弱分级；无强信号终止蒸馏。
@@ -154,6 +171,8 @@ python3 scripts/evo_gate.py --self-test            # 内置内存 fixture 自检
 6. 负基因纠偏与解释输出：失败入库并在规划 / 召回阶段使用；按输出规范回答用户。
 
 ## 输出规范
+
+默认静默：常规回答不附带治理表格或流程汇报；只在用户问起、涉及工具选择或执行快捷指令时输出治理结论，且控制在一屏（≤15 行）内。
 
 用户问"用了什么工具/为什么/怎么进化"时，按模板回答：
 
@@ -173,6 +192,7 @@ python3 scripts/evo_gate.py --self-test            # 内置内存 fixture 自检
 - 不代替平台工具运行时，只影响选择策略。
 - 不收集 / 上传用户数据；默认路径零脚本、零依赖、无网络。
 - 不强行调用工具，无匹配用知识回答。
+- 不刷屏：常规回答不输出治理流程报告；治理结论只在被问起或需要选择时出现。
 
 反模式：全量塞工具描述、因存在就调用、并行同类、猜参数、隐瞒选择理由、未验证就蒸馏、未达阈值就晋升、忽略负基因、回放只挑顺境场景。
 
@@ -180,9 +200,9 @@ python3 scripts/evo_gate.py --self-test            # 内置内存 fixture 自检
 
 ## 版本与维护
 
-当前版本 1.0.0，全文口径统一。SKILL.md 是唯一权威规则源；规则变更只从 SKILL.md 发起，再向下同步。维护流程：改 SKILL.md → 逐条核对 CRS-1..9 → 同步 CORE.md 与 3 个适配器 → 同步版本号 1.0.0。examples/ 只演示，不定义新规则。
+当前版本 1.0.1，全文口径统一。SKILL.md 是唯一权威规则源；规则变更只从 SKILL.md 发起，再向下同步。维护流程：改 SKILL.md → 逐条核对 CRS-1..10 → 同步 CORE.md 与 3 个适配器 → 同步版本号 1.0.1。examples/ 只演示，不定义新规则。
 
-CRS-1..9 契约核对落点：
+CRS-1..10 契约核对落点：
 
 | 编号 | 契约内容 | 落点 |
 | --- | --- | --- |
@@ -195,3 +215,4 @@ CRS-1..9 契约核对落点：
 | CRS-7 | 负基因触发重规划 + 召回降权/跳过 + 修正后连续成功可回 draft | 负基因与重规划 |
 | CRS-8 | 输出模板含工具名/触发信号/层级/基因 ID/置信度及来源标注 | 输出规范 |
 | CRS-9 | 能力分层声明；所有 APP 限定为支持提示词/自定义指令/知识库的 APP | 核心原则与能力上限 |
+| CRS-10 | 快捷指令六条；首次启用最多 3 问；默认静默不刷屏 | 快捷指令与首次上手 + 输出规范 |
